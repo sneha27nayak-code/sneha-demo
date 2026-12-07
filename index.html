@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attendly | Attendance Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Attendly home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Attendly</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="students">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Students</span>
+        </button>
+        <button class="nav-item" data-view="reports">
+          <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 16 4-4 3 3 5-7"/></svg>
+          <span>Reports</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" id="settingsButton">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-1.42 1.42-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V19.5h-2v-.08A1.65 1.65 0 0 0 12.5 18a1.65 1.65 0 0 0-1.82.33l-.06.06-1.42-1.42.06-.06A1.65 1.65 0 0 0 9.59 15a1.65 1.65 0 0 0-1.51-1H8v-2h.08A1.65 1.65 0 0 0 10 10.5a1.65 1.65 0 0 0-.33-1.82l-.06-.06 1.42-1.42.06.06A1.65 1.65 0 0 0 12.91 7a1.65 1.65 0 0 0 1-1.51V5.4h2v.09A1.65 1.65 0 0 0 17 7a1.65 1.65 0 0 0 1.82-.33l.06-.06 1.42 1.42-.06.06A1.65 1.65 0 0 0 19.91 10a1.65 1.65 0 0 0 1.51 1h.08v2h-.08A1.65 1.65 0 0 0 19.4 15Z"/></svg>
+          <span>Settings</span>
+        </button>
+        <div class="profile">
+          <div class="avatar">SN</div>
+          <div><strong>Sarah Nelson</strong><small>Administrator</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">OVERVIEW</p>
+          <h1 id="pageTitle">Good morning, Sarah</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notification-dot"></span>
+          </button>
+          <button class="primary-button" id="markAttendance"><span>+</span> Mark attendance</button>
+        </div>
+      </header>
+
+      <section id="dashboardView" class="view active">
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></div><div><p>Total students</p><h2 id="totalStudents">248</h2><small class="trend positive">↗ 12 this term</small></div></article>
+          <article class="stat-card"><div class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><div><p>Present today</p><h2 id="presentToday">221</h2><small class="trend positive">89.1% attendance</small></div></article>
+          <article class="stat-card"><div class="stat-icon orange"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><p>Late arrivals</p><h2 id="lateToday">14</h2><small class="trend neutral">5.6% of students</small></div></article>
+          <article class="stat-card"><div class="stat-icon red"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg></div><div><p>Absent today</p><h2 id="absentToday">13</h2><small class="trend negative">5.2% of students</small></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel attendance-panel">
+            <div class="panel-header"><div><p class="panel-kicker">TODAY'S OVERVIEW</p><h3>Attendance trend</h3></div><select id="periodSelect" aria-label="Chart period"><option value="week">This week</option><option value="month">This month</option></select></div>
+            <div class="chart-wrap"><canvas id="attendanceChart"></canvas></div>
+          </article>
+
+          <article class="panel status-panel">
+            <div class="panel-header"><div><p class="panel-kicker">LIVE STATUS</p><h3>Today's status</h3></div></div>
+            <div class="donut-wrap"><canvas id="statusChart"></canvas><div class="donut-center"><strong id="attendanceRate">89%</strong><span>Present</span></div></div>
+            <div class="legend"><div><span class="dot present"></span><span>Present</span><strong id="legendPresent">221</strong></div><div><span class="dot late"></span><span>Late</span><strong id="legendLate">14</strong></div><div><span class="dot absent"></span><span>Absent</span><strong id="legendAbsent">13</strong></div></div>
+          </article>
+        </div>
+
+        <article class="panel recent-panel">
+          <div class="panel-header"><div><p class="panel-kicker">RECENT ACTIVITY</p><h3>Student attendance</h3></div><button class="text-button" data-view-trigger="students">View all <span>→</span></button></div>
+          <div class="table-wrap"><table><thead><tr><th>Student</th><th>ID</th><th>Class</th><th>Check-in</th><th>Status</th></tr></thead><tbody id="attendanceRows"></tbody></table></div>
+        </article>
+      </section>
+
+      <section id="studentsView" class="view">
+        <article class="panel full-panel">
+          <div class="panel-header"><div><p class="panel-kicker">DIRECTORY</p><h3>Students</h3></div><input id="studentSearch" class="search" placeholder="Search students..." /></div>
+          <div class="table-wrap"><table><thead><tr><th>Student</th><th>ID</th><th>Class</th><th>Check-in</th><th>Status</th></tr></thead><tbody id="studentRows"></tbody></table></div>
+        </article>
+      </section>
+
+      <section id="reportsView" class="view">
+        <article class="panel full-panel"><div class="panel-header"><div><p class="panel-kicker">ANALYTICS</p><h3>Attendance report</h3></div><button class="secondary-button" id="exportReport">Export CSV</button></div><div class="report-cards"><div><span>Weekly average</span><strong>91.4%</strong></div><div><span>Best class</span><strong>Grade 10-A</strong></div><div><span>Needs attention</span><strong>Grade 9-C</strong></div></div></article>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="attendanceModal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header"><div><p class="panel-kicker">DAILY RECORD</p><h3 id="modalTitle">Mark attendance</h3></div><button class="close-button" id="closeModal" aria-label="Close">×</button></div>
+        <form id="attendanceForm">
+          <label>Student name<input id="studentName" required placeholder="Enter student name" /></label>
+          <label>Student ID<input id="studentId" required placeholder="e.g. ST-2024-249" /></label>
+          <label>Class<select id="studentClass"><option>Grade 10-A</option><option>Grade 10-B</option><option>Grade 9-A</option><option>Grade 9-C</option></select></label>
+          <label>Status<select id="studentStatus"><option value="Present">Present</option><option value="Late">Late</option><option value="Absent">Absent</option></select></label>
+          <button type="submit" class="primary-button wide">Save attendance</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
